@@ -2,7 +2,9 @@
 title: "WL2_Hybrid_Vigor"
 author: "Brandie QC"
 date: "`r Sys.Date()`"
-output: html_document
+output: 
+  html_document: 
+    keep_md: true
 ---
 
 ```{r setup, include=FALSE}
@@ -315,11 +317,10 @@ total_fit_2024 %>%
   summarise(n_Est=sum(!is.na(Establishment))) %>% 
   arrange(pop)
 #remove TM2xYO11, BHxWL2, CCxTM2, CC, YO11 (sample size =< 2)
-#BHxTM2, LV1xTM2, TM2xWL2, WVxTM2
-#DPRxWL2, LV1xWL2, SQ3xWL2, TM2xWL2, WL2xBH, WVxWL2
 ```
 
 ```{r}
+#BHxTM2, LV1xTM2, TM2xWL2, WVxTM2
 total_fit_2024_TM2_crosses <- total_fit_2024 %>% 
   filter(Pop.Type!="F2") %>% 
   filter(pop=="BH"|pop=="LV1"|pop=="WL2"|pop=="WV"|
@@ -327,7 +328,7 @@ total_fit_2024_TM2_crosses <- total_fit_2024 %>%
   mutate(Pop.Type=if_else(Pop.Type=="F1", "F1", "Other_Parent"),
          Pop.Pair=if_else(str_detect(pop, "BH"), "BH-TM2",
                           if_else(str_detect(pop, "LV1"), "LV1-TM2",
-                                  if_else(str_detect(pop, "WL2"), "WL2-TM2",
+                                  if_else(str_detect(pop, "WL2"), "TM2-WL2",
                                           "WV-TM2")))) %>% 
   select(loc:Pop.Type, Pop.Pair, pop:Establishment) 
 
@@ -346,7 +347,7 @@ total_fit_2024_LV1TM2 <- total_fit_2024 %>%
 total_fit_2024_WL2TM2 <- total_fit_2024 %>% 
   filter(pop=="TM2") %>% 
   mutate(Pop.Type="TM2_Parent") %>% 
-  mutate(Pop.Pair="WL2-TM2") %>% 
+  mutate(Pop.Pair="TM2-WL2") %>% 
   select(loc:Pop.Type, Pop.Pair, pop:Establishment)
 
 total_fit_2024_WVTM2 <- total_fit_2024 %>% 
@@ -376,7 +377,98 @@ TM2_est_emm
 WV_TM2_MID <- (-1.204+-0.423)/2 
 WV_TM2 <- 0.241
 ((WV_TM2-WV_TM2_MID)/abs(WV_TM2_MID))*100
+#129% increase in establishment compared to midparent 
 ```
+
+```{r}
+#DPRxWL2, LV1xWL2, SQ3xWL2, TM2xWL2, WL2xBH, WVxWL2
+total_fit_2024_WL2_crosses <- total_fit_2024 %>% 
+  filter(Pop.Type!="F2") %>% 
+  filter(pop=="DPR"|pop=="LV1"|pop=="SQ3"|pop=="TM2"|pop=="BH"|pop=="WV"|
+           pop=="DPR x WL2"|pop=="LV1 x WL2"|pop=="SQ3 x WL2"|
+           pop=="TM2 x WL2"|pop=="WL2 x BH"|pop=="WV x WL2") %>% 
+  mutate(Pop.Type=if_else(Pop.Type=="F1", "F1", "Other_Parent"),
+         Pop.Pair=if_else(str_detect(pop, "DPR"), "DPR-WL2",
+                          if_else(str_detect(pop, "LV1"), "LV1-WL2",
+                                  if_else(str_detect(pop, "SQ3"), "SQ3-WL2",
+                                          if_else(str_detect(pop, "TM2"), "TM2-WL2",
+                                                if_else(str_detect(pop, "BH"), "WL2-BH",
+                                          "WV-WL2")))))) %>% 
+  select(loc:Pop.Type, Pop.Pair, pop:Establishment) 
+
+total_fit_2024_DPRWL2 <- total_fit_2024 %>% 
+  filter(pop=="WL2") %>% 
+  mutate(Pop.Type="WL2_Parent") %>% 
+  mutate(Pop.Pair="DPR-WL2") %>% 
+  select(loc:Pop.Type, Pop.Pair, pop:Establishment)
+
+total_fit_2024_LV1WL2 <- total_fit_2024 %>% 
+  filter(pop=="WL2") %>% 
+  mutate(Pop.Type="WL2_Parent") %>% 
+  mutate(Pop.Pair="LV1-WL2") %>% 
+  select(loc:Pop.Type, Pop.Pair, pop:Establishment)
+
+total_fit_2024_SQ3WL2 <- total_fit_2024 %>% 
+  filter(pop=="WL2") %>% 
+  mutate(Pop.Type="WL2_Parent") %>% 
+  mutate(Pop.Pair="SQ3-WL2") %>% 
+  select(loc:Pop.Type, Pop.Pair, pop:Establishment)
+
+total_fit_2024_TM2WL2 <- total_fit_2024 %>% 
+  filter(pop=="WL2") %>% 
+  mutate(Pop.Type="WL2_Parent") %>% 
+  mutate(Pop.Pair="TM2-WL2") %>% 
+  select(loc:Pop.Type, Pop.Pair, pop:Establishment)
+
+total_fit_2024_BHWL2 <- total_fit_2024 %>% 
+  filter(pop=="WL2") %>% 
+  mutate(Pop.Type="WL2_Parent") %>% 
+  mutate(Pop.Pair="WL2-BH") %>% 
+  select(loc:Pop.Type, Pop.Pair, pop:Establishment)
+
+total_fit_2024_WVWL2 <- total_fit_2024 %>% 
+  filter(pop=="WL2") %>% 
+  mutate(Pop.Type="WL2_Parent") %>% 
+  mutate(Pop.Pair="WV-WL2") %>% 
+  select(loc:Pop.Type, Pop.Pair, pop:Establishment)
+
+total_fit_2024_WL2_forstats <- total_fit_2024_WL2_crosses %>% 
+  bind_rows(total_fit_2024_DPRWL2, total_fit_2024_LV1WL2,total_fit_2024_SQ3WL2,
+            total_fit_2024_TM2WL2,total_fit_2024_BHWL2, total_fit_2024_WVWL2)
+
+WL2_est <- glm(Establishment ~ Pop.Pair*Pop.Type, 
+               family = "binomial",
+               data=total_fit_2024_WL2_forstats)
+summary(WL2_est)
+anova(WL2_est)
+
+#"Mid‐parent heterosis (or outbreeding depression) was therefore tested with linear contrasts between the F1 and the mean of the parental values."
+WL2_est_emm <- emmeans(WL2_est, ~Pop.Type | Pop.Pair)
+contrast(WL2_est_emm, 
+         method=list("F1 vs MidParent"=c(1, -0.5, -0.5)))
+#SIG: LV1xWL2, WVxWL2
+#MARG: SQ3xWL2
+
+#"Values of heterosis (or outbreeding depression) were calculated from population‐level least‐square means as a per cent increase/decrease in the fitness of the F1 relative to the mid‐parent."
+WL2_est_emm 
+
+LV1_WL2_MID <- (-1.609+-0.807)/2 
+LV1_WL2 <- 0.182
+((LV1_WL2-LV1_WL2_MID)/abs(LV1_WL2_MID))*100
+#115% increase in establishment compared to midparent 
+
+WV_WL2_MID <- (-1.204+-0.807)/2 
+WV_WL2 <- 2.079
+((WV_WL2-WV_WL2_MID)/abs(WV_WL2_MID))*100
+#306% increase in establishment compared to midparent
+
+SQ3_WL2_MID <- (-1.504+-0.807)/2 
+SQ3_WL2 <- 1.099
+((SQ3_WL2-SQ3_WL2_MID)/abs(SQ3_WL2_MID))*100
+#195% increase in establishment compared to midparent
+```
+
+
 
 ### Method 4: Bayesian Framework
 
