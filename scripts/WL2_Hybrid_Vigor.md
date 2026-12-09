@@ -1,7 +1,7 @@
 ---
 title: "WL2_Hybrid_Vigor"
 author: "Brandie QC"
-date: "2026-12-04"
+date: "2026-12-09"
 output: 
   html_document: 
     keep_md: true
@@ -569,6 +569,108 @@ fisher.test(BH_WL2_table) #not significant
 ## sample estimates:
 ## odds ratio 
 ##          0
+```
+
+
+``` r
+total_fit_2024 %>% 
+  filter(Pop.Type!="F2") %>% 
+  filter(pop=="WV x TM2" | pop=="WV" | pop=="TM2") %>% 
+  count(pop, Establishment)
+```
+
+```
+## # A tibble: 6 × 3
+##   pop      Establishment     n
+##   <chr>            <dbl> <int>
+## 1 TM2                  0    58
+## 2 TM2                  1    38
+## 3 WV                   0    10
+## 4 WV                   1     3
+## 5 WV x TM2             0    11
+## 6 WV x TM2             1    14
+```
+
+``` r
+WV_TM2_table <- matrix(c(68, 11, 41, 14), nrow = 2, ncol = 2, byrow = T)
+rownames(WV_TM2_table) <- c('0', '1')
+colnames(WV_TM2_table) <- c('Parents', 'F1')
+WV_TM2_table
+```
+
+```
+##   Parents F1
+## 0      68 11
+## 1      41 14
+```
+
+``` r
+fisher.test(WV_TM2_table) #not significant 
+```
+
+```
+## 
+## 	Fisher's Exact Test for Count Data
+## 
+## data:  WV_TM2_table
+## p-value = 0.1156
+## alternative hypothesis: true odds ratio is not equal to 1
+## 95 percent confidence interval:
+##  0.7995128 5.6449033
+## sample estimates:
+## odds ratio 
+##   2.098697
+```
+
+
+``` r
+total_fit_2024 %>% 
+  filter(Pop.Type!="F2") %>% 
+  filter(pop=="WV x WL2" | pop=="WV" | pop=="WL2") %>% 
+  count(pop, Establishment)
+```
+
+```
+## # A tibble: 6 × 3
+##   pop      Establishment     n
+##   <chr>            <dbl> <int>
+## 1 WL2                  0    65
+## 2 WL2                  1    29
+## 3 WV                   0    10
+## 4 WV                   1     3
+## 5 WV x WL2             0     1
+## 6 WV x WL2             1     8
+```
+
+``` r
+WV_WL2_table <- matrix(c(75, 1, 32, 8), nrow = 2, ncol = 2, byrow = T)
+rownames(WV_WL2_table) <- c('0', '1')
+colnames(WV_WL2_table) <- c('Parents', 'F1')
+WV_WL2_table
+```
+
+```
+##   Parents F1
+## 0      75  1
+## 1      32  8
+```
+
+``` r
+fisher.test(WV_WL2_table) #significant!
+```
+
+```
+## 
+## 	Fisher's Exact Test for Count Data
+## 
+## data:  WV_WL2_table
+## p-value = 0.0008025
+## alternative hypothesis: true odds ratio is not equal to 1
+## 95 percent confidence interval:
+##    2.296729 838.908145
+## sample estimates:
+## odds ratio 
+##   18.28882
 ```
 
 ### Method 3: ANOVA with linear contrasts
