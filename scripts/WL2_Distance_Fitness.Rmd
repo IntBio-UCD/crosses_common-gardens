@@ -128,6 +128,17 @@ clim_dist_2025_wide <- clim_dist_2025 %>%
   rename(pop.id=parent.pop)
 ```
 
+## Read in Fst
+From Rishav's WL2 2023 analysis 
+```{r}
+all_pops_fst <- read_delim("../input/WL2_2023_fst_matrix_Rishav.tsv")
+head(all_pops_fst)
+dim(all_pops_fst)
+
+wl2_fst <- all_pops_fst %>% 
+  select(parent.pop=`...1`, FSTtoWL2=WL2) 
+```
+
 ## Parents & WL2 F1s Only to Start
 
 ```{r}
