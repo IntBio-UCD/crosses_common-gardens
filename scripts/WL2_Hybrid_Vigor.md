@@ -1,7 +1,7 @@
 ---
 title: "WL2_Hybrid_Vigor"
 author: "Brandie QC"
-date: "2026-12-09"
+date: "2026-12-14"
 output: 
   html_document: 
     keep_md: true
@@ -119,6 +119,55 @@ total_fit_2025 <- read_csv("../output/WL2_Traits/WL2_2025_AllFitness.csv")  %>%
 ## 
 ## ℹ Use `spec()` to retrieve the full column specification for this data.
 ## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+```
+
+## Read in Fst and other distances 
+
+
+``` r
+clim_dist_2024 <- read_csv("../output/Climate/WL2_2024_Clim_Dist.csv") %>% select(-conf.low, -conf.high)
+```
+
+```
+## Rows: 20 Columns: 14
+## ── Column specification ────────────────────────────────────────────────────────
+## Delimiter: ","
+## chr  (4): parent.pop, elevation.group, timeframe, Season
+## dbl (10): elev_m, Lat, Long, Year, Gowers_Dist, conf.low, conf.high, WL2_Lat...
+## 
+## ℹ Use `spec()` to retrieve the full column specification for this data.
+## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+```
+
+``` r
+clim_dist_2024_wide <- clim_dist_2024 %>% 
+  pivot_wider(names_from = timeframe, values_from = Gowers_Dist, names_prefix = "GD_") %>% 
+  rename(pop=parent.pop)
+
+all_pops_fst <- read_delim("../input/WL2_2023_fst_matrix_Rishav.tsv") #From Rishav's WL2 2023 analysis 
+```
+
+```
+## New names:
+## Rows: 22 Columns: 23
+## ── Column specification
+## ──────────────────────────────────────────────────────── Delimiter: "\t" chr
+## (1): ...1 dbl (22): BH, CC, CP2, CP3, DPR, FR, IH, LV1, LV3, LVTR1, SC, SQ1,
+## SQ2, SQ3,...
+## ℹ Use `spec()` to retrieve the full column specification for this data. ℹ
+## Specify the column types or set `show_col_types = FALSE` to quiet this message.
+## • `` -> `...1`
+```
+
+``` r
+wl2_fst <- all_pops_fst %>% 
+  select(pop=`...1`, FSTtoWL2=WL2) 
+
+fst_clim_dist_2024 <- clim_dist_2024_wide %>% left_join(wl2_fst) #no info for WV
+```
+
+```
+## Joining with `by = join_by(pop)`
 ```
 
 ## Summaries
@@ -296,7 +345,7 @@ total_fit_2024_midparent_calcs %>%
 ## (`geom_point()`).
 ```
 
-![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-5-1.png)<!-- -->
+![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-6-1.png)<!-- -->
 
 ``` r
 ggsave("../output/WL2_Traits/WL2_Est_MidParentDist.png", width = 12, height = 6, units = "in")
@@ -306,6 +355,80 @@ ggsave("../output/WL2_Traits/WL2_Est_MidParentDist.png", width = 12, height = 6,
 ## Warning: Removed 2 rows containing missing values or values outside the scale range
 ## (`geom_point()`).
 ```
+
+``` r
+total_fit_2024_midparent_fstclim <- total_fit_2024_midparent_calcs %>% 
+  select(-Year) %>% 
+  filter(str_detect(pop, "WL2")) %>% 
+  mutate(Other.Parent=if_else(Pop1=="WL2", Pop2, Pop1)) %>% 
+  left_join(fst_clim_dist_2024, join_by(Other.Parent==pop)) %>% 
+  select(Pop.Type:Pop2, Other.Parent, dist_Est:dist_TotalFit, elev_m:FSTtoWL2)
+
+total_fit_2024_midparent_fstclim %>% 
+  ggplot(aes(x=FSTtoWL2, y=dist_Est, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.00005) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+```
+
+```
+## Warning: Removed 1 row containing missing values or values outside the scale range
+## (`geom_point()`).
+```
+
+```
+## Warning: Removed 1 row containing missing values or values outside the scale range
+## (`geom_text()`).
+```
+
+![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-6-2.png)<!-- -->
+
+``` r
+total_fit_2024_midparent_fstclim %>% 
+  ggplot(aes(x=elev_m, y=dist_Est, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 100) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+```
+
+![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-6-3.png)<!-- -->
+
+``` r
+total_fit_2024_midparent_fstclim %>% 
+  ggplot(aes(x=Geographic_Dist, y=dist_Est, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 10500) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+```
+
+![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-6-4.png)<!-- -->
+
+``` r
+#note that BH is the only cross with WL2 as mom 
+
+total_fit_2024_midparent_fstclim %>% 
+  ggplot(aes(x=GD_Recent, y=dist_Est, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.02) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+```
+
+![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-6-5.png)<!-- -->
+
+``` r
+total_fit_2024_midparent_fstclim %>% 
+  ggplot(aes(x=GD_Historic, y=dist_Est, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.02) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+```
+
+![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-6-6.png)<!-- -->
 
 ### Y1 Survival
 
@@ -328,7 +451,7 @@ total_fit_2024_midparent_calcs %>%
 ## (`geom_point()`).
 ```
 
-![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-6-1.png)<!-- -->
+![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-7-1.png)<!-- -->
 
 ``` r
 ggsave("../output/WL2_Traits/WL2_Y1Surv_MidParentDist.png", width = 12, height = 6, units = "in")
@@ -360,7 +483,7 @@ total_fit_2024_midparent_calcs %>%
 ## (`geom_point()`).
 ```
 
-![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-7-1.png)<!-- -->
+![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-8-1.png)<!-- -->
 
 ``` r
 ggsave("../output/WL2_Traits/WL2_WintSurv_MidParentDist.png", width = 12, height = 6, units = "in")
@@ -392,7 +515,7 @@ total_fit_2024_midparent_calcs %>%
 ## (`geom_point()`).
 ```
 
-![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-8-1.png)<!-- -->
+![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-9-1.png)<!-- -->
 
 ``` r
 ggsave("../output/WL2_Traits/WL2_SurvtoBud_MidParentDist.png", width = 12, height = 6, units = "in")
@@ -424,7 +547,7 @@ total_fit_2024_midparent_calcs %>%
 ## (`geom_point()`).
 ```
 
-![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-9-1.png)<!-- -->
+![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-10-1.png)<!-- -->
 
 ``` r
 ggsave("../output/WL2_Traits/WL2_TotalFruit_MidParentDist.png", width = 12, height = 6, units = "in")
@@ -456,7 +579,7 @@ total_fit_2024_midparent_calcs %>%
 ## (`geom_point()`).
 ```
 
-![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-10-1.png)<!-- -->
+![](WL2_Hybrid_Vigor_files/figure-html/unnamed-chunk-11-1.png)<!-- -->
 
 ``` r
 ggsave("../output/WL2_Traits/WL2_TotalFit_MidParentDist.png", width = 12, height = 6, units = "in")
@@ -1060,7 +1183,7 @@ contrast(WL2_est_emm,
 #SIG: LV1xWL2, WVxWL2
 #MARG: SQ3xWL2
 
-#"Values of heterosis (or outbreeding depression) were calculated from population‐level least‐square means as a per cent increase/decrease in the fitness of the F1 relative to the mid‐parent."
+#"Values of heterosis (or outbreeding depression) were calculated from population‐level least‐square means as a per cent increase/decrease in the fitness of the F1 relative to the mid‐parent." - test a few easy values and see if it all makes and also look at the paper and how it describes the values 
 WL2_est_emm 
 ```
 
