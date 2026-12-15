@@ -477,7 +477,7 @@ contrast(WL2_est_emm,
 #SIG: LV1xWL2, WVxWL2
 #MARG: SQ3xWL2
 
-#"Values of heterosis (or outbreeding depression) were calculated from population‐level least‐square means as a per cent increase/decrease in the fitness of the F1 relative to the mid‐parent."
+#"Values of heterosis (or outbreeding depression) were calculated from population‐level least‐square means as a per cent increase/decrease in the fitness of the F1 relative to the mid‐parent." - test a few easy values and see if it all makes and also look at the paper and how it describes the values 
 WL2_est_emm 
 
 LV1_WL2_MID <- (-1.609+-0.807)/2 
