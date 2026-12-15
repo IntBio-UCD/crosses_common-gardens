@@ -27,6 +27,7 @@ Focus on WL2, but other crosses might be interesting too
 library(tidyverse)
 library(ggpubr) #ggarrange
 library(lmerTest)
+library(viridis)
 
 sem <- function(x, na.rm=FALSE) {  #for calculating standard error
   sd(x,na.rm=na.rm)/sqrt(length(na.omit(x)))
@@ -133,10 +134,41 @@ From Rishav's WL2 2023 analysis
 ```{r}
 all_pops_fst <- read_delim("../input/WL2_2023_fst_matrix_Rishav.tsv")
 head(all_pops_fst)
-dim(all_pops_fst)
+dim(all_pops_fst) #no info for WV
 
 wl2_fst <- all_pops_fst %>% 
-  select(parent.pop=`...1`, FSTtoWL2=WL2) 
+  select(pop=`...1`, FSTtoWL2=WL2) 
+
+
+fst_clim_dist_2024 <- clim_dist_2024_wide %>% left_join(wl2_fst) 
+
+fst_clim_dist_2024 %>% 
+  ggplot(aes(FSTtoWL2)) +
+  geom_histogram()
+
+fst_clim_dist_2024 %>% 
+  ggplot(aes(x=elev_m, y=FSTtoWL2, color=pop)) +
+  geom_point(size=4) +
+  scale_color_viridis(discrete = TRUE) +
+  theme_classic()
+
+fst_clim_dist_2024 %>% 
+  ggplot(aes(x=Geographic_Dist, y=FSTtoWL2, color=pop)) +
+  geom_point(size=4) +
+  scale_color_viridis(discrete = TRUE) +
+  theme_classic()
+
+fst_clim_dist_2024 %>% 
+  ggplot(aes(x=GD_Recent, y=FSTtoWL2, color=pop)) +
+  geom_point(size=4) +
+  scale_color_viridis(discrete = TRUE) +
+  theme_classic()
+
+fst_clim_dist_2024 %>% 
+  ggplot(aes(x=GD_Historic, y=FSTtoWL2, color=pop)) +
+  geom_point(size=4) +
+  scale_color_viridis(discrete = TRUE) +
+  theme_classic()
 ```
 
 ## Parents & WL2 F1s Only to Start
@@ -148,7 +180,7 @@ wl2_crosses_2024 <- total_fit_2024 %>%
   separate(pop, c("dame_pop",NA, "sire_pop"), remove = FALSE) %>% #define pops for crosses
   mutate(Other.Parent=if_else(is.na(sire_pop), dame_pop,
                               if_else(dame_pop=="WL2", sire_pop, dame_pop))) %>% 
-  left_join(clim_dist_2024_wide, join_by(Other.Parent==pop))
+  left_join(fst_clim_dist_2024, join_by(Other.Parent==pop))
 
 wl2_crosses_2025 <- total_fit_2025 %>% 
   filter(Pop.Type!="F2") %>% 
@@ -166,7 +198,7 @@ wl2_crosses_2025 <- total_fit_2025 %>%
 ```{r}
 wl2_crosses_2024_summary <- wl2_crosses_2024 %>% 
   filter(str_detect(pop, "WL2")) %>% 
-  group_by(Pop.Type, Other.Parent, elev_m, Geographic_Dist, GD_Recent, GD_Historic) %>% 
+  group_by(Pop.Type, Other.Parent, elev_m, Geographic_Dist, GD_Recent, GD_Historic, FSTtoWL2) %>% 
   summarise(meanEst=mean(Establishment, na.rm=TRUE), semEst=sem(Establishment, na.rm = TRUE),
             meanY1Surv=mean(Y1Surv, na.rm=TRUE), semY1Surv=sem(Y1Surv, na.rm = TRUE),
             meanWintSurv=mean(WintSurv, na.rm=TRUE), semWintSurv=sem(WintSurv, na.rm = TRUE),
@@ -284,6 +316,19 @@ wl2_crosses_2024_summary %>%
   theme(text=element_text(size=30), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   labs(y="Avg Establishment", x="Geographic Dist \n of Donor", color="Elevation \n of Donor (m)", shape="Population", title="2024 WL2 F1s")
 ggsave("../output/WL2_Traits/WL2_2024Plts_Est_WL2Cross_GeoDist.png", width = 12, height = 6, units = "in")
+
+wl2_crosses_2024_summary %>% 
+  filter(Pop.Type!="Parent") %>% 
+   ggplot(aes(x=FSTtoWL2, y=meanEst, 
+              group = Other.Parent, colour=elev_m,
+              label=Other.Parent)) +
+  geom_errorbar(aes(ymin=meanEst-semEst,
+                    ymax=meanEst+semEst), width=0, linewidth = 2) +
+  geom_point(size=6, aes(shape=Pop.Type)) +
+  geom_text(nudge_x = 0.00005) +
+  theme_classic() + 
+  scale_y_continuous(expand = c(0.01, 0.03)) +
+  scale_colour_gradient(low = "#F5A540", high = "#0043F0")
 ```
 
 ```{r}
