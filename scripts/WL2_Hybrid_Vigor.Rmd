@@ -57,11 +57,16 @@ clim_dist_2024_wide <- clim_dist_2024 %>%
   rename(pop=parent.pop)
 
 all_pops_fst <- read_delim("../input/WL2_2023_fst_matrix_Rishav.tsv") #From Rishav's WL2 2023 analysis 
-
 wl2_fst <- all_pops_fst %>% 
   select(pop=`...1`, FSTtoWL2=WL2) 
 
+clim_dist_2025 <- read_csv("../output/Climate/WL2_2025_Clim_Dist.csv") %>% select(-conf.low, -conf.high)
+clim_dist_2025_wide <- clim_dist_2025 %>% 
+  pivot_wider(names_from = timeframe, values_from = Gowers_Dist, names_prefix = "GD_") %>% 
+  rename(pop=parent.pop)
+
 fst_clim_dist_2024 <- clim_dist_2024_wide %>% left_join(wl2_fst) #no info for WV
+fst_clim_dist_2025 <- clim_dist_2025_wide %>% left_join(wl2_fst)
 ```
 
 ## Summaries
@@ -190,6 +195,23 @@ total_fit_2025_midparent_calcs <- total_fit_2025_summary %>%
   mutate(Year="2025")
 ```
 
+### Merge with distances 
+```{r}
+total_fit_2024_midparent_fstclim <- total_fit_2024_midparent_calcs %>% 
+  select(-Year) %>% 
+  filter(str_detect(pop, "WL2")) %>% 
+  mutate(Other.Parent=if_else(Pop1=="WL2", Pop2, Pop1)) %>% 
+  left_join(fst_clim_dist_2024, join_by(Other.Parent==pop)) %>% 
+  select(Pop.Type:Pop2, Other.Parent, dist_Est:dist_TotalFit, elev_m:FSTtoWL2)
+
+total_fit_2025_midparent_fstclim <- total_fit_2025_midparent_calcs %>% 
+  select(-Year) %>% 
+  filter(str_detect(pop.id, "WL2")) %>% 
+  mutate(Other.Parent=if_else(Pop1=="WL2", Pop2, Pop1)) %>% 
+  left_join(fst_clim_dist_2025, join_by(Other.Parent==pop)) %>% 
+  select(Pop.Type:Pop2, Other.Parent, dist_Est:dist_TotalFit, elev_m:FSTtoWL2)
+```
+
 ## Figures
 
 ### Establishment
@@ -206,13 +228,6 @@ total_fit_2024_midparent_calcs %>%
   labs(x="F1", y="Establishment \n Mid-Parent Distance") +
   theme(text=element_text(size=30), axis.text.x = element_text(angle = 45, hjust = 1)) 
 ggsave("../output/WL2_Traits/WL2_Est_MidParentDist.png", width = 12, height = 6, units = "in")
-
-total_fit_2024_midparent_fstclim <- total_fit_2024_midparent_calcs %>% 
-  select(-Year) %>% 
-  filter(str_detect(pop, "WL2")) %>% 
-  mutate(Other.Parent=if_else(Pop1=="WL2", Pop2, Pop1)) %>% 
-  left_join(fst_clim_dist_2024, join_by(Other.Parent==pop)) %>% 
-  select(Pop.Type:Pop2, Other.Parent, dist_Est:dist_TotalFit, elev_m:FSTtoWL2)
 
 total_fit_2024_midparent_fstclim %>% 
   ggplot(aes(x=FSTtoWL2, y=dist_Est, label=Other.Parent)) +
@@ -265,6 +280,79 @@ total_fit_2024_midparent_calcs %>%
   labs(x="F1", y="Y1 Survival \n Mid-Parent Distance") +
   theme(text=element_text(size=30), axis.text.x = element_text(angle = 45, hjust = 1)) 
 ggsave("../output/WL2_Traits/WL2_Y1Surv_MidParentDist.png", width = 12, height = 6, units = "in")
+
+total_fit_2024_midparent_fstclim %>% 
+  ggplot(aes(x=FSTtoWL2, y=dist_Y1Surv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.00005) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+total_fit_2024_midparent_fstclim %>% 
+  ggplot(aes(x=elev_m, y=dist_Y1Surv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 100) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+total_fit_2024_midparent_fstclim %>% 
+  ggplot(aes(x=Geographic_Dist, y=dist_Y1Surv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 10500) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+#note that BH is the only cross with WL2 as mom 
+
+total_fit_2024_midparent_fstclim %>% 
+  ggplot(aes(x=GD_Recent, y=dist_Y1Surv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.02) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+total_fit_2024_midparent_fstclim %>% 
+  ggplot(aes(x=GD_Historic, y=dist_Y1Surv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.02) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+
+total_fit_2025_midparent_fstclim %>% 
+  ggplot(aes(x=FSTtoWL2, y=dist_Y1Surv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.00005) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+total_fit_2025_midparent_fstclim %>% 
+  ggplot(aes(x=elev_m, y=dist_Y1Surv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 100) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+total_fit_2025_midparent_fstclim %>% 
+  ggplot(aes(x=Geographic_Dist, y=dist_Y1Surv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 10500) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+#note that BH is the only cross with WL2 as mom 
+
+total_fit_2025_midparent_fstclim %>% 
+  ggplot(aes(x=GD_Recent, y=dist_Y1Surv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.02) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+total_fit_2025_midparent_fstclim %>% 
+  ggplot(aes(x=GD_Historic, y=dist_Y1Surv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.02) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
 ```
 
 ### Winter Surv
@@ -281,6 +369,79 @@ total_fit_2024_midparent_calcs %>%
   labs(x="F1", y="Winter Surv \n Mid-Parent Distance") +
   theme(text=element_text(size=30), axis.text.x = element_text(angle = 45, hjust = 1)) 
 ggsave("../output/WL2_Traits/WL2_WintSurv_MidParentDist.png", width = 12, height = 6, units = "in")
+
+total_fit_2024_midparent_fstclim %>% 
+  ggplot(aes(x=FSTtoWL2, y=dist_WintSurv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.00005) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+total_fit_2024_midparent_fstclim %>% 
+  ggplot(aes(x=elev_m, y=dist_WintSurv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 100) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+total_fit_2024_midparent_fstclim %>% 
+  ggplot(aes(x=Geographic_Dist, y=dist_WintSurv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 10500) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+#note that BH is the only cross with WL2 as mom 
+
+total_fit_2024_midparent_fstclim %>% 
+  ggplot(aes(x=GD_Recent, y=dist_WintSurv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.02) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+total_fit_2024_midparent_fstclim %>% 
+  ggplot(aes(x=GD_Historic, y=dist_WintSurv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.02) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+
+total_fit_2025_midparent_fstclim %>% 
+  ggplot(aes(x=FSTtoWL2, y=dist_WintSurv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.00005) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+total_fit_2025_midparent_fstclim %>% 
+  ggplot(aes(x=elev_m, y=dist_WintSurv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 100) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+total_fit_2025_midparent_fstclim %>% 
+  ggplot(aes(x=Geographic_Dist, y=dist_WintSurv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 10500) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+#note that BH is the only cross with WL2 as mom 
+
+total_fit_2025_midparent_fstclim %>% 
+  ggplot(aes(x=GD_Recent, y=dist_WintSurv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.02) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+total_fit_2025_midparent_fstclim %>% 
+  ggplot(aes(x=GD_Historic, y=dist_WintSurv, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.02) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
 ```
 
 ### Surv to Bud
@@ -297,6 +458,42 @@ total_fit_2024_midparent_calcs %>%
   labs(x="F1", y="Surv to Bud \n Mid-Parent Distance") +
   theme(text=element_text(size=30), axis.text.x = element_text(angle = 45, hjust = 1)) 
 ggsave("../output/WL2_Traits/WL2_SurvtoBud_MidParentDist.png", width = 12, height = 6, units = "in")
+
+total_fit_2025_midparent_fstclim %>% 
+  ggplot(aes(x=FSTtoWL2, y=dist_SurvtoBud, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.00005) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+total_fit_2025_midparent_fstclim %>% 
+  ggplot(aes(x=elev_m, y=dist_SurvtoBud, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 100) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+total_fit_2025_midparent_fstclim %>% 
+  ggplot(aes(x=Geographic_Dist, y=dist_SurvtoBud, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 10500) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+#note that BH is the only cross with WL2 as mom 
+
+total_fit_2025_midparent_fstclim %>% 
+  ggplot(aes(x=GD_Recent, y=dist_SurvtoBud, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.02) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
+
+total_fit_2025_midparent_fstclim %>% 
+  ggplot(aes(x=GD_Historic, y=dist_SurvtoBud, label=Other.Parent)) +
+  geom_point(size=6) +
+  geom_text(nudge_x = 0.02) +
+  theme_classic() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed", linewidth = 1)
 ```
 
 ### Fecundity
