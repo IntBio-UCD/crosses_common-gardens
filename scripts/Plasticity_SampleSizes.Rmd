@@ -77,7 +77,7 @@ wl2_2024_est %>%
 
 ### 2025
 ```{r}
-wl2_mortpheno_2025 <- read_csv("../input/WL2_2025_Data/CorrectedCSVs/WL2_mort_pheno_20250929_corrected.csv")
+wl2_mortpheno_2025 <- read_csv("../input/WL2_2025_Data/CorrectedCSVs/WL2_mort_pheno_20251020_corrected.csv")
 wl2_pop_info_2025 <- read_csv("../input/WL2_2025_Data/2025_Pop_Loc_Info Updated.csv") %>% 
   select(status:Unique.ID)
 
@@ -108,7 +108,7 @@ wl2_2025_est %>%
 
 ### 2026
 ```{r}
-wl2_mortpheno_2026 <- read_csv("../input/WL2_2026_Data/CorrectedCSVs/WL2_mort_pheno_20260724_corrected.csv") %>% filter(Unique.ID!="buffer")
+wl2_mortpheno_2026 <- read_csv("../input/WL2_2026_Data/CorrectedCSVs/WL2_mort_pheno_20261030_corrected.csv") %>% filter(Unique.ID!="buffer")
 wl2_pop_info_2026 <- read_csv("../input/WL2_2026_Data/Buffer New Bed Map_Corrected.csv") %>% 
   select(pop.id:Rep, status, Type, Unique.ID) %>% filter(Unique.ID!="buffer")
 

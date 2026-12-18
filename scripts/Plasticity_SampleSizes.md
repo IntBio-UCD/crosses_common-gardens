@@ -1,7 +1,7 @@
 ---
 title: "Plasticity_SampleSizes"
 author: "Brandie QC"
-date: "2026-07-31"
+date: "2026-12-18"
 output: 
   html_document: 
     keep_md: true
@@ -161,19 +161,18 @@ wl2_2024_est %>%
 ### 2025
 
 ``` r
-wl2_mortpheno_2025 <- read_csv("../input/WL2_2025_Data/CorrectedCSVs/WL2_mort_pheno_20250929_corrected.csv")
+wl2_mortpheno_2025 <- read_csv("../input/WL2_2025_Data/CorrectedCSVs/WL2_mort_pheno_20251020_corrected.csv")
 ```
 
 ```
-## New names:
-## Rows: 972 Columns: 13
-## ── Column specification
-## ──────────────────────────────────────────────────────── Delimiter: "," chr
-## (12): bed, col, Unique.ID, bud.date, flower.date, fruit.date, last.FL.da... dbl
-## (1): row
-## ℹ Use `spec()` to retrieve the full column specification for this data. ℹ
-## Specify the column types or set `show_col_types = FALSE` to quiet this message.
-## • `` -> `...13`
+## Rows: 972 Columns: 12
+## ── Column specification ────────────────────────────────────────────────────────
+## Delimiter: ","
+## chr (11): bed, col, Unique.ID, bud.date, flower.date, fruit.date, last.FL.da...
+## dbl  (1): row
+## 
+## ℹ Use `spec()` to retrieve the full column specification for this data.
+## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
 ```
 
 ``` r
@@ -229,7 +228,7 @@ wl2_2025_est %>%
 ```
 
 ```
-## Warning: Removed 479 rows containing non-finite outside the scale range
+## Warning: Removed 469 rows containing non-finite outside the scale range
 ## (`stat_bin()`).
 ```
 
@@ -238,19 +237,18 @@ wl2_2025_est %>%
 ### 2026
 
 ``` r
-wl2_mortpheno_2026 <- read_csv("../input/WL2_2026_Data/CorrectedCSVs/WL2_mort_pheno_20260724_corrected.csv") %>% filter(Unique.ID!="buffer")
+wl2_mortpheno_2026 <- read_csv("../input/WL2_2026_Data/CorrectedCSVs/WL2_mort_pheno_20261030_corrected.csv") %>% filter(Unique.ID!="buffer")
 ```
 
 ```
-## New names:
-## Rows: 838 Columns: 12
-## ── Column specification
-## ──────────────────────────────────────────────────────── Delimiter: "," chr
-## (11): bed, col, Unique.ID, bud.date, flower.date, fruit.date, last.FL.da... dbl
-## (1): row
-## ℹ Use `spec()` to retrieve the full column specification for this data. ℹ
-## Specify the column types or set `show_col_types = FALSE` to quiet this message.
-## • `` -> `...12`
+## Rows: 838 Columns: 11
+## ── Column specification ────────────────────────────────────────────────────────
+## Delimiter: ","
+## chr (10): bed, col, Unique.ID, bud.date, flower.date, fruit.date, last.FL.da...
+## dbl  (1): row
+## 
+## ℹ Use `spec()` to retrieve the full column specification for this data.
+## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
 ```
 
 ``` r
@@ -299,7 +297,7 @@ wl2_2026_est %>%
 ```
 
 ```
-## Warning: Removed 11 rows containing non-finite outside the scale range
+## Warning: Removed 22 rows containing non-finite outside the scale range
 ## (`stat_bin()`).
 ```
 
@@ -544,7 +542,7 @@ wl2_2026_est %>% filter(Type=="Parent") %>% select(pop.id) %>% distinct() %>% pu
 ```
 
 ```
-## [1] "WL2" "DPR" "TM2" "WL1" "BH"  "LV1" "SQ3"
+## [1] "WL2" "DPR" "TM2" "BH"  "CC"  "WL1" "LV1" "SQ3" "WV"
 ```
 
 ``` r
@@ -844,7 +842,7 @@ dim(wl2_2026_ucd_2024) #only 3 pops
 ```
 
 ```
-## [1] 3 4
+## [1] 4 4
 ```
 
 ``` r
@@ -852,7 +850,7 @@ unique(wl2_2026_ucd_2024$pop)
 ```
 
 ```
-## [1] "SQ3" "TM2" "WL2"
+## [1] "BH"  "SQ3" "TM2" "WL2"
 ```
 
 ## Temporal Plasticity
@@ -989,14 +987,14 @@ wl2_temporal_pops
 ## # A tibble: 9 × 5
 ##   pop   WL2_2023 WL2_2024 WL2_2025 WL2_2026
 ##   <chr>    <int>    <int>    <int>    <int>
-## 1 BH          56       15        8       NA
+## 1 BH          56       15        9        4
 ## 2 CC          60       NA        4       NA
 ## 3 DPR         43        5        9       NA
 ## 4 LV1         24        3       NA       NA
-## 5 SQ3         13       NA       14        3
-## 6 TM2         43       38       45        8
+## 5 SQ3         13       NA       13        4
+## 6 TM2         43       38       44       16
 ## 7 WL1         31       10       20       NA
-## 8 WL2         52       31       46        7
+## 8 WL2         52       31       45        7
 ## 9 YO11        35       NA        3       NA
 ```
 
@@ -1024,7 +1022,7 @@ wl2_temporal_cross_gardens %>% filter(!is.na(WL2_2025)) %>% filter(!is.na(WL2_20
 ##  1 F1       LV1 x WL2                         8        9       NA
 ##  2 F1       SQ3 x WL2                         4        5       NA
 ##  3 F1       TM2 x WL2                         3       13       NA
-##  4 F2       (LV1 x WL2) x (WL2)              12        6       NA
+##  4 F2       (LV1 x WL2) x (WL2)              12        7       NA
 ##  5 F2       (LV1 x WL2) x (YO11 x WL2)        4        4       NA
 ##  6 F2       (SQ3 x WL2) x (WL2)               5       25       NA
 ##  7 F2       (TM2 x WL2) x (TM2)               5       19       NA
@@ -1033,11 +1031,11 @@ wl2_temporal_cross_gardens %>% filter(!is.na(WL2_2025)) %>% filter(!is.na(WL2_20
 ## 10 F2       (WV x WL2) x (WV)                 8        9       NA
 ## 11 F2       (WV) x (WV x WL2)                11        9       NA
 ## 12 F2       (YO11 x WL2) x (WL2)              3        3       NA
-## 13 Parent   BH                               15        8       NA
+## 13 Parent   BH                               15        9        4
 ## 14 Parent   DPR                               5        9       NA
-## 15 Parent   TM2                              38       45        8
+## 15 Parent   TM2                              38       44       16
 ## 16 Parent   WL1                              10       20       NA
-## 17 Parent   WL2                              31       46        7
+## 17 Parent   WL2                              31       45        7
 ## 18 Parent   WV                                3       15       NA
 ```
 
@@ -1048,17 +1046,21 @@ wl2_temporal_cross_gardens %>% filter(!is.na(WL2_2026)) #only 2026 overlap is wi
 ```
 
 ```
-## # A tibble: 8 × 5
+## # A tibble: 12 × 5
 ## # Groups:   Pop.Type [2]
-##   Pop.Type pop               WL2_2024 WL2_2025 WL2_2026
-##   <chr>    <chr>                <int>    <int>    <int>
-## 1 Parent   TM2                     38       45        8
-## 2 Parent   WL2                     31       46        7
-## 3 BC1      (DPR X WL2) X WL2       NA       NA        3
-## 4 BC1      (WL1 X WL2) X WL2       NA       NA        5
-## 5 BC1      (WL2 X CC) X WL2        NA       NA        4
-## 6 BC1      (WL2 X DPR) X WL2       NA       NA        3
-## 7 BC1      (WL2 X WL1) X WL2       NA       NA        5
-## 8 Parent   SQ3                     NA       NA        3
+##    Pop.Type pop               WL2_2024 WL2_2025 WL2_2026
+##    <chr>    <chr>                <int>    <int>    <int>
+##  1 Parent   BH                      15        9        4
+##  2 Parent   TM2                     38       44       16
+##  3 Parent   WL2                     31       45        7
+##  4 BC1      (CC X WL2) X WL2        NA       NA        6
+##  5 BC1      (DPR X WL2) X WL2       NA       NA        4
+##  6 BC1      (WL1 X WL2) X WL2       NA       NA        8
+##  7 BC1      (WL2 X CC) X WL2        NA       NA        8
+##  8 BC1      (WL2 X DPR) X WL2       NA       NA        6
+##  9 BC1      (WL2 X WL1) X WL2       NA       NA        6
+## 10 BC1      (WL2 X WV) X WL2        NA       NA        3
+## 11 BC1      (WV X WL2) X WL2        NA       NA        3
+## 12 Parent   SQ3                     NA       NA        4
 ```
 
