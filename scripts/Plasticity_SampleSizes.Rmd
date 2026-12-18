@@ -300,6 +300,12 @@ wl2_2025_ucd_2024 %>%
   group_by(Pop.Type) %>% 
   summarise(Total=n()) #9 F1s 
 wl2_2025_ucd_2024 %>% filter(Pop.Type=="Parent") %>% select(pop) %>% distinct() %>% pull() #4 parent pops 
+
+wl2_2025_ucd_2024 %>% 
+  filter(Pop.Type=="Parent") %>% 
+  group_by(pop) %>% 
+  summarise(TotalMfs=n()) %>% 
+  arrange(TotalMfs)
 ```
 
 ### 2026 WL2 vs. 2024 UCD (Pops and mfs)
