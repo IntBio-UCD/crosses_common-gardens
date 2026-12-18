@@ -38,14 +38,14 @@ wintsurv_2025_2026 <- read_csv("../input/WL2_2026_Data/CorrectedCSVs/WL2_2026_Wi
 unique(wintsurv_2025_2026$death.date) #contains all year 1 death info too
 unique(wintsurv_2025_2026$bud.date) #no 2025 rep info 
 
-rep_2025 <- read_csv("../input/WL2_2025_Data/CorrectedCSVs/WL2_mort_pheno_20250929_corrected.csv") %>% select(-survey.notes, -death.date) #for 2025 rep info
+rep_2025 <- read_csv("../input/WL2_2025_Data/CorrectedCSVs/WL2_mort_pheno_20251020_corrected.csv") %>% select(-survey.notes, -death.date) #for 2025 rep info
 fruits_2025 <- read_csv("../input/WL2_2025_Data/CorrectedCSVs/WL2_ann_cens_20251028_corrected.csv") %>% select(-survey.notes) #for 2025 rep info
 
-surv_2026 <- read_csv("../input/WL2_2026_Data/CorrectedCSVs/WL2_mort_pheno_20261016_corrected.csv") %>% 
+surv_2026 <- read_csv("../input/WL2_2026_Data/CorrectedCSVs/WL2_mort_pheno_20261030_corrected.csv") %>% 
   select(-survey.notes)#for surv to budding
 unique(surv_2026$bud.date)
 
-fruits_2026 <- read_csv("../input/WL2_2026_Data/CorrectedCSVs/WL2_ann_cens_20261016_corrected.csv") %>% 
+fruits_2026 <- read_csv("../input/WL2_2026_Data/CorrectedCSVs/WL2_ann_cens_20261030_corrected.csv") %>% 
   rename(num.fruit=`num. fruit`) %>% 
   select(-survey.notes) #for fruit number 
 ```

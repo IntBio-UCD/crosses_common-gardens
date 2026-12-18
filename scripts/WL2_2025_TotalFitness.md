@@ -1,7 +1,7 @@
 ---
 title: "WL2_2025_TotalFitness"
 author: "Brandie QC"
-date: "2026-11-16"
+date: "2026-12-18"
 output: 
   html_document: 
     keep_md: true
@@ -84,19 +84,18 @@ unique(wintsurv_2025_2026$bud.date) #no 2025 rep info
 ```
 
 ``` r
-rep_2025 <- read_csv("../input/WL2_2025_Data/CorrectedCSVs/WL2_mort_pheno_20250929_corrected.csv") %>% select(-survey.notes, -death.date) #for 2025 rep info
+rep_2025 <- read_csv("../input/WL2_2025_Data/CorrectedCSVs/WL2_mort_pheno_20251020_corrected.csv") %>% select(-survey.notes, -death.date) #for 2025 rep info
 ```
 
 ```
-## New names:
-## Rows: 972 Columns: 13
-## ── Column specification
-## ──────────────────────────────────────────────────────── Delimiter: "," chr
-## (12): bed, col, Unique.ID, bud.date, flower.date, fruit.date, last.FL.da... dbl
-## (1): row
-## ℹ Use `spec()` to retrieve the full column specification for this data. ℹ
-## Specify the column types or set `show_col_types = FALSE` to quiet this message.
-## • `` -> `...13`
+## Rows: 972 Columns: 12
+## ── Column specification ────────────────────────────────────────────────────────
+## Delimiter: ","
+## chr (11): bed, col, Unique.ID, bud.date, flower.date, fruit.date, last.FL.da...
+## dbl  (1): row
+## 
+## ℹ Use `spec()` to retrieve the full column specification for this data.
+## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
 ```
 
 ``` r
@@ -115,7 +114,7 @@ fruits_2025 <- read_csv("../input/WL2_2025_Data/CorrectedCSVs/WL2_ann_cens_20251
 ```
 
 ``` r
-surv_2026 <- read_csv("../input/WL2_2026_Data/CorrectedCSVs/WL2_mort_pheno_20261016_corrected.csv") %>% 
+surv_2026 <- read_csv("../input/WL2_2026_Data/CorrectedCSVs/WL2_mort_pheno_20261030_corrected.csv") %>% 
   select(-survey.notes)#for surv to budding
 ```
 
@@ -140,7 +139,7 @@ unique(surv_2026$bud.date)
 ```
 
 ``` r
-fruits_2026 <- read_csv("../input/WL2_2026_Data/CorrectedCSVs/WL2_ann_cens_20261016_corrected.csv") %>% 
+fruits_2026 <- read_csv("../input/WL2_2026_Data/CorrectedCSVs/WL2_ann_cens_20261030_corrected.csv") %>% 
   rename(num.fruit=`num. fruit`) %>% 
   select(-survey.notes) #for fruit number 
 ```
@@ -149,8 +148,8 @@ fruits_2026 <- read_csv("../input/WL2_2026_Data/CorrectedCSVs/WL2_ann_cens_20261
 ## Rows: 838 Columns: 16
 ## ── Column specification ────────────────────────────────────────────────────────
 ## Delimiter: ","
-## chr (7): bed, col, Unique.ID, phen, survey. date, collected. date, survey.notes
-## dbl (9): row, total. branch, diam. mm, height. cm, overhd .diam, overhd .per...
+## chr (8): bed, col, Unique.ID, phen, num .flw, survey. date, collected. date,...
+## dbl (8): row, total. branch, diam. mm, height. cm, overhd .diam, overhd perp...
 ## 
 ## ℹ Use `spec()` to retrieve the full column specification for this data.
 ## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
@@ -253,7 +252,7 @@ rep_2025 %>%
 ```
 
 ```
-## # A tibble: 39 × 19
+## # A tibble: 39 × 18
 ##    bed     row col   Unique.ID bud.date flower.date fruit.date last.FL.date
 ##    <chr> <dbl> <chr> <chr>     <chr>    <chr>       <chr>      <chr>       
 ##  1 C        28 B     2557      6/17/25  7/3/25      7/10/25    8/14/25     
@@ -261,13 +260,13 @@ rep_2025 %>%
 ##  3 C        46 B     2392      8/7/75   8/21/25     8/28/25    <NA>        
 ##  4 C        54 A     1795      7/3/25   7/25/25     8/7/25     9/4/25      
 ##  5 C        29 D     2269      6/27/25  7/10/25     7/18/25    8/7/25      
-##  6 C        30 D     2646      7/10/25  7/25/25     8/7/15     8/28/25     
+##  6 C        30 D     2646      7/10/25  7/25/25     8/7/25     8/28/25     
 ##  7 C        46 D     1766      7/25/25  9/11/25     9/18/25    <NA>        
 ##  8 C        49 C     2643      6/3/25   7/3/25      7/10/25    8/7/29      
 ##  9 D         9 B     2320      7/18/25  7/18/25     8/7/25     8/14/25     
 ## 10 D        30 B     1760      6/27/25  7/18/25     7/25/25    <NA>        
 ## # ℹ 29 more rows
-## # ℹ 11 more variables: last.FR.date <chr>, round2.rep.dates <chr>, ...13 <chr>,
+## # ℹ 10 more variables: last.FR.date <chr>, round2.rep.dates <chr>,
 ## #   status <chr>, block <chr>, pop.id <chr>, mf <chr>, dame_mf <chr>,
 ## #   sire_mf <chr>, rep <dbl>, Pop.Type <chr>
 ```
@@ -396,7 +395,7 @@ surv_2026 %>% filter(is.na(bud.date)) %>% filter(!is.na(death.date)) %>% left_jo
 ```
 
 ```
-## # A tibble: 63 × 19
+## # A tibble: 62 × 19
 ##    bed     row col   Unique.ID bud.date flower.date fruit.date last.FL.date
 ##    <chr> <dbl> <chr> <chr>     <chr>    <chr>       <chr>      <chr>       
 ##  1 C         8 B     2095      <NA>     <NA>        <NA>       <NA>        
@@ -409,7 +408,7 @@ surv_2026 %>% filter(is.na(bud.date)) %>% filter(!is.na(death.date)) %>% left_jo
 ##  8 C        23 C     2405      <NA>     <NA>        <NA>       <NA>        
 ##  9 C        56 D     2519      <NA>     <NA>        <NA>       <NA>        
 ## 10 C        58 D     1835      <NA>     <NA>        <NA>       <NA>        
-## # ℹ 53 more rows
+## # ℹ 52 more rows
 ## # ℹ 11 more variables: last.FR.date <chr>, death.date <chr>, pop.id <chr>,
 ## #   mf <chr>, dame_mf <chr>, sire_mf <chr>, rep <dbl>, status <chr>,
 ## #   Pop.Type <chr>, block_2025 <chr>, block <chr>

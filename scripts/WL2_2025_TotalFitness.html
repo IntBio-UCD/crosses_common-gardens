@@ -11,7 +11,7 @@
 
 <meta name="author" content="Brandie QC" />
 
-<meta name="date" content="2026-11-16" />
+<meta name="date" content="2026-12-18" />
 
 <title>WL2_2025_TotalFitness</title>
 
@@ -352,7 +352,7 @@ display: none;
 
 <h1 class="title toc-ignore">WL2_2025_TotalFitness</h1>
 <h4 class="author">Brandie QC</h4>
-<h4 class="date">2026-11-16</h4>
+<h4 class="date">2026-12-18</h4>
 
 </div>
 
@@ -403,16 +403,15 @@ cbPalette &lt;- c(&quot;#999999&quot;, &quot;#E69F00&quot;, &quot;#56B4E9&quot;,
 ## [19] &quot;8/14/25&quot;  &quot;6/3/25&quot;   &quot;Oct-25&quot;   &quot;7/25/25&quot;  &quot;8/25/25&quot;  &quot;10/28/25&quot;</code></pre>
 <pre class="r"><code>unique(wintsurv_2025_2026$bud.date) #no 2025 rep info </code></pre>
 <pre><code>## [1] NA        &quot;5/14/26&quot;</code></pre>
-<pre class="r"><code>rep_2025 &lt;- read_csv(&quot;../input/WL2_2025_Data/CorrectedCSVs/WL2_mort_pheno_20250929_corrected.csv&quot;) %&gt;% select(-survey.notes, -death.date) #for 2025 rep info</code></pre>
-<pre><code>## New names:
-## Rows: 972 Columns: 13
-## ── Column specification
-## ──────────────────────────────────────────────────────── Delimiter: &quot;,&quot; chr
-## (12): bed, col, Unique.ID, bud.date, flower.date, fruit.date, last.FL.da... dbl
-## (1): row
-## ℹ Use `spec()` to retrieve the full column specification for this data. ℹ
-## Specify the column types or set `show_col_types = FALSE` to quiet this message.
-## • `` -&gt; `...13`</code></pre>
+<pre class="r"><code>rep_2025 &lt;- read_csv(&quot;../input/WL2_2025_Data/CorrectedCSVs/WL2_mort_pheno_20251020_corrected.csv&quot;) %&gt;% select(-survey.notes, -death.date) #for 2025 rep info</code></pre>
+<pre><code>## Rows: 972 Columns: 12
+## ── Column specification ────────────────────────────────────────────────────────
+## Delimiter: &quot;,&quot;
+## chr (11): bed, col, Unique.ID, bud.date, flower.date, fruit.date, last.FL.da...
+## dbl  (1): row
+## 
+## ℹ Use `spec()` to retrieve the full column specification for this data.
+## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 <pre class="r"><code>fruits_2025 &lt;- read_csv(&quot;../input/WL2_2025_Data/CorrectedCSVs/WL2_ann_cens_20251028_corrected.csv&quot;) %&gt;% select(-survey.notes) #for 2025 rep info</code></pre>
 <pre><code>## Rows: 972 Columns: 16
 ## ── Column specification ────────────────────────────────────────────────────────
@@ -422,7 +421,7 @@ cbPalette &lt;- c(&quot;#999999&quot;, &quot;#E69F00&quot;, &quot;#56B4E9&quot;,
 ## 
 ## ℹ Use `spec()` to retrieve the full column specification for this data.
 ## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
-<pre class="r"><code>surv_2026 &lt;- read_csv(&quot;../input/WL2_2026_Data/CorrectedCSVs/WL2_mort_pheno_20261016_corrected.csv&quot;) %&gt;% 
+<pre class="r"><code>surv_2026 &lt;- read_csv(&quot;../input/WL2_2026_Data/CorrectedCSVs/WL2_mort_pheno_20261030_corrected.csv&quot;) %&gt;% 
   select(-survey.notes)#for surv to budding</code></pre>
 <pre><code>## Rows: 838 Columns: 11
 ## ── Column specification ────────────────────────────────────────────────────────
@@ -435,14 +434,14 @@ cbPalette &lt;- c(&quot;#999999&quot;, &quot;#E69F00&quot;, &quot;#56B4E9&quot;,
 <pre class="r"><code>unique(surv_2026$bud.date)</code></pre>
 <pre><code>##  [1] NA        &quot;5/14/26&quot; &quot;6/5/26&quot;  &quot;5/28/26&quot; &quot;6/10/26&quot; &quot;6/26/26&quot; &quot;7/31/26&quot;
 ##  [8] &quot;6/17/26&quot; &quot;7/2/26&quot;  &quot;8/13/26&quot; &quot;7/10/26&quot; &quot;9/3/26&quot;  &quot;9/10/26&quot;</code></pre>
-<pre class="r"><code>fruits_2026 &lt;- read_csv(&quot;../input/WL2_2026_Data/CorrectedCSVs/WL2_ann_cens_20261016_corrected.csv&quot;) %&gt;% 
+<pre class="r"><code>fruits_2026 &lt;- read_csv(&quot;../input/WL2_2026_Data/CorrectedCSVs/WL2_ann_cens_20261030_corrected.csv&quot;) %&gt;% 
   rename(num.fruit=`num. fruit`) %&gt;% 
   select(-survey.notes) #for fruit number </code></pre>
 <pre><code>## Rows: 838 Columns: 16
 ## ── Column specification ────────────────────────────────────────────────────────
 ## Delimiter: &quot;,&quot;
-## chr (7): bed, col, Unique.ID, phen, survey. date, collected. date, survey.notes
-## dbl (9): row, total. branch, diam. mm, height. cm, overhd .diam, overhd .per...
+## chr (8): bed, col, Unique.ID, phen, num .flw, survey. date, collected. date,...
+## dbl (8): row, total. branch, diam. mm, height. cm, overhd .diam, overhd perp...
 ## 
 ## ℹ Use `spec()` to retrieve the full column specification for this data.
 ## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
@@ -509,7 +508,7 @@ cbPalette &lt;- c(&quot;#999999&quot;, &quot;#E69F00&quot;, &quot;#56B4E9&quot;,
   filter(status==&quot;available&quot;) %&gt;% 
   filter(!is.na(bud.date)) #39 annuals </code></pre>
 <pre><code>## Joining with `by = join_by(bed, row, col, Unique.ID)`</code></pre>
-<pre><code>## # A tibble: 39 × 19
+<pre><code>## # A tibble: 39 × 18
 ##    bed     row col   Unique.ID bud.date flower.date fruit.date last.FL.date
 ##    &lt;chr&gt; &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;     &lt;chr&gt;    &lt;chr&gt;       &lt;chr&gt;      &lt;chr&gt;       
 ##  1 C        28 B     2557      6/17/25  7/3/25      7/10/25    8/14/25     
@@ -517,13 +516,13 @@ cbPalette &lt;- c(&quot;#999999&quot;, &quot;#E69F00&quot;, &quot;#56B4E9&quot;,
 ##  3 C        46 B     2392      8/7/75   8/21/25     8/28/25    &lt;NA&gt;        
 ##  4 C        54 A     1795      7/3/25   7/25/25     8/7/25     9/4/25      
 ##  5 C        29 D     2269      6/27/25  7/10/25     7/18/25    8/7/25      
-##  6 C        30 D     2646      7/10/25  7/25/25     8/7/15     8/28/25     
+##  6 C        30 D     2646      7/10/25  7/25/25     8/7/25     8/28/25     
 ##  7 C        46 D     1766      7/25/25  9/11/25     9/18/25    &lt;NA&gt;        
 ##  8 C        49 C     2643      6/3/25   7/3/25      7/10/25    8/7/29      
 ##  9 D         9 B     2320      7/18/25  7/18/25     8/7/25     8/14/25     
 ## 10 D        30 B     1760      6/27/25  7/18/25     7/25/25    &lt;NA&gt;        
 ## # ℹ 29 more rows
-## # ℹ 11 more variables: last.FR.date &lt;chr&gt;, round2.rep.dates &lt;chr&gt;, ...13 &lt;chr&gt;,
+## # ℹ 10 more variables: last.FR.date &lt;chr&gt;, round2.rep.dates &lt;chr&gt;,
 ## #   status &lt;chr&gt;, block &lt;chr&gt;, pop.id &lt;chr&gt;, mf &lt;chr&gt;, dame_mf &lt;chr&gt;,
 ## #   sire_mf &lt;chr&gt;, rep &lt;dbl&gt;, Pop.Type &lt;chr&gt;</code></pre>
 <pre class="r"><code>y1_fitness &lt;- wintsurv_2025_2026 %&gt;% 
@@ -610,7 +609,7 @@ cbPalette &lt;- c(&quot;#999999&quot;, &quot;#E69F00&quot;, &quot;#56B4E9&quot;,
 <pre class="r"><code>surv_2026 %&gt;% filter(is.na(bud.date)) %&gt;% filter(!is.na(death.date)) %&gt;% left_join(pop_info_2026) %&gt;% 
   filter(status==&quot;2025-survivor&quot;) #63 2025 plants died before reproducing </code></pre>
 <pre><code>## Joining with `by = join_by(bed, row, col, Unique.ID)`</code></pre>
-<pre><code>## # A tibble: 63 × 19
+<pre><code>## # A tibble: 62 × 19
 ##    bed     row col   Unique.ID bud.date flower.date fruit.date last.FL.date
 ##    &lt;chr&gt; &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;     &lt;chr&gt;    &lt;chr&gt;       &lt;chr&gt;      &lt;chr&gt;       
 ##  1 C         8 B     2095      &lt;NA&gt;     &lt;NA&gt;        &lt;NA&gt;       &lt;NA&gt;        
@@ -623,7 +622,7 @@ cbPalette &lt;- c(&quot;#999999&quot;, &quot;#E69F00&quot;, &quot;#56B4E9&quot;,
 ##  8 C        23 C     2405      &lt;NA&gt;     &lt;NA&gt;        &lt;NA&gt;       &lt;NA&gt;        
 ##  9 C        56 D     2519      &lt;NA&gt;     &lt;NA&gt;        &lt;NA&gt;       &lt;NA&gt;        
 ## 10 C        58 D     1835      &lt;NA&gt;     &lt;NA&gt;        &lt;NA&gt;       &lt;NA&gt;        
-## # ℹ 53 more rows
+## # ℹ 52 more rows
 ## # ℹ 11 more variables: last.FR.date &lt;chr&gt;, death.date &lt;chr&gt;, pop.id &lt;chr&gt;,
 ## #   mf &lt;chr&gt;, dame_mf &lt;chr&gt;, sire_mf &lt;chr&gt;, rep &lt;dbl&gt;, status &lt;chr&gt;,
 ## #   Pop.Type &lt;chr&gt;, block_2025 &lt;chr&gt;, block &lt;chr&gt;</code></pre>
